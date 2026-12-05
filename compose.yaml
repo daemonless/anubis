@@ -1,0 +1,105 @@
+name: anubis
+
+x-daemonless:
+  title: "Anubis"
+  icon: ":material-shield-lock:"
+  category: "Security"
+  description: "Weighs the soul of incoming HTTP requests using browser-based proof-of-work challenges to protect web apps from AI scrapers."
+  upstream_url: "https://github.com/TecharoHQ/anubis"
+  web_url: "https://anubis.techaro.lol/"
+  freshports_url: "https://www.freshports.org/www/go-anubis/"
+  upstream_binary: true
+  user: "bsd"
+  mlock: false
+  appjail: true
+  community: "Discord:https://discord.gg/Kb9tkhecZT"
+
+  docs:
+    env:
+      PUID: "User ID for the application process"
+      PGID: "Group ID for the application process"
+      TZ: "Timezone for the container"
+      TARGET:
+        desc: "Upstream backend URL to reverse proxy to (set empty when using auth_request mode only)"
+        level: primary
+      BIND:
+        desc: "HTTP listen address (default :8923)"
+        level: options
+        optional: true
+      METRICS_BIND:
+        desc: "Metrics and /healthz listen address (default :9090)"
+        level: options
+        optional: true
+      DIFFICULTY:
+        desc: "Proof-of-work challenge difficulty (number of leading hex zeros, default 4)"
+        level: options
+        optional: true
+      COOKIE_DOMAIN:
+        desc: "Top-level domain for Anubis clearance cookies (for example example.com)"
+        level: options
+        optional: true
+      POLICY_FNAME:
+        desc: "Path to a custom botPolicies.yaml (auto-loaded from /config/botPolicies.yaml if present)"
+        level: options
+        optional: true
+      SERVE_ROBOTS_TXT:
+        desc: "Set to true to serve a disallow-all robots.txt"
+        level: options
+        optional: true
+      WEBMASTER_EMAIL:
+        desc: "Optional contact email shown on rejected request pages"
+        level: options
+        optional: true
+      SLOG_LEVEL:
+        desc: "Log level: DEBUG, INFO, WARN, or ERROR (default INFO)"
+        level: advanced
+        optional: true
+      ED25519_PRIVATE_KEY_HEX_FILE:
+        desc: "Path to persistent 32-byte hex Ed25519 signing key (auto-generated at /config/ed25519.key by default)"
+        level: advanced
+        optional: true
+    volumes:
+      /config: "Persistent Ed25519 signing key (/config/ed25519.key) and optional custom botPolicies.yaml"
+    ports:
+      8923: "Anubis HTTP proxy / auth endpoint"
+      9090: "Prometheus metrics and /healthz endpoint"
+
+  notes: |
+    ## Persistent signing key
+
+    On first start, the container generates a random 32-byte Ed25519 signing
+    key at `/config/ed25519.key` (mode `0600`) so browser clearance cookies
+    survive container restarts. Set `ED25519_PRIVATE_KEY_HEX`,
+    `ED25519_PRIVATE_KEY_HEX_FILE`, or `HS512_SECRET` to supply your own key.
+
+    ## Custom bot policies
+
+    Anubis ships with a built-in default policy. To customize rules, place a
+    `botPolicies.yaml` file in `/config/botPolicies.yaml` (auto-detected on
+    startup) or point `POLICY_FNAME` to a custom path. Reference policy files
+    are bundled under `/usr/local/share/anubis/`.
+
+    ## Reverse proxy usage
+
+    Place Anubis in front of a backend by setting `TARGET=http://app:port` and
+    pointing Caddy, Traefik, Nginx, or HAProxy at port `8923`. Ensure your
+    reverse proxy forwards `X-Real-Ip` and `X-Forwarded-For` headers.
+
+services:
+  anubis:
+    image: ghcr.io/daemonless/anubis:latest
+    container_name: anubis
+    restart: unless-stopped
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - TARGET=http://localhost:3923
+
+    volumes:
+      - /path/to/containers/anubis:/config
+
+    ports:
+      - "8923:8923"
+      - "9090:9090"

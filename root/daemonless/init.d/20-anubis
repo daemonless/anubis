@@ -1,0 +1,23 @@
+#!/bin/sh
+# Initialize Anubis persistent signing key and config directory
+
+mkdir -p /config
+
+# Generate a persistent Ed25519 signing seed on first run so browser cookies
+# survive container restarts when no explicit key env var is provided.
+if [ ! -f /config/ed25519.key ] && \
+   [ -z "${HS512_SECRET:-}" ] && \
+   [ -z "${ED25519_PRIVATE_KEY_HEX:-}" ] && \
+   [ -z "${ED25519_PRIVATE_KEY_HEX_FILE:-}" ]; then
+    umask 077
+    head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /config/ed25519.key
+    echo "[anubis] Generated persistent signing key at /config/ed25519.key"
+fi
+
+if [ "$(id -u)" -eq 0 ]; then
+    chown -R bsd:bsd /config
+fi
+
+if [ -f /config/ed25519.key ]; then
+    chmod 600 /config/ed25519.key
+fi
