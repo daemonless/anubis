@@ -1,0 +1,21 @@
+#!/bin/sh
+# Anubis launcher (runs as bsd under base-exec)
+
+export BIND="${BIND:-:8923}"
+export METRICS_BIND="${METRICS_BIND:-:9090}"
+export TARGET="${TARGET:-http://localhost:3923}"
+
+# Use persisted signing key unless user provided an explicit key or secret
+if [ -z "${HS512_SECRET:-}" ] && \
+   [ -z "${ED25519_PRIVATE_KEY_HEX:-}" ] && \
+   [ -z "${ED25519_PRIVATE_KEY_HEX_FILE:-}" ] && \
+   [ -f /config/ed25519.key ]; then
+    export ED25519_PRIVATE_KEY_HEX_FILE=/config/ed25519.key
+fi
+
+# Auto-load custom policy from /config/botPolicies.yaml if present
+if [ -z "${POLICY_FNAME:-}" ] && [ -f /config/botPolicies.yaml ]; then
+    export POLICY_FNAME=/config/botPolicies.yaml
+fi
+
+exec /usr/local/sbin/anubis "$@"
