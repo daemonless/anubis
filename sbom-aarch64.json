@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-13T23:34:43Z",
+  "generated": "2026-12-16T10:49:20Z",
   "image": "anubis",
   "tags": {
     "latest-aarch64": {
       "app_version": "v1.29.0",
       "arch": "aarch64",
-      "generated": "2026-12-13T23:32:27Z",
+      "generated": "2026-12-16T10:46:22Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -252,7 +252,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -649,9 +649,9 @@
       }
     },
     "pkg-aarch64": {
-      "app_version": "1.27.0_4",
+      "app_version": "1.27.0_5",
       "arch": "aarch64",
-      "generated": "2026-12-13T23:32:31Z",
+      "generated": "2026-12-16T10:46:26Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -898,7 +898,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -912,7 +912,7 @@
               "BSD3CLAUSE"
             ],
             "name": "go-anubis",
-            "version": "1.27.0_4"
+            "version": "1.27.0_5"
           },
           {
             "licenses": [
@@ -1277,7 +1277,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.26.11"
+            "version": "v1.26.12"
           }
         ],
         "java": [],
@@ -1304,7 +1304,7 @@
     "pkg-latest-aarch64": {
       "app_version": "1.28.1_1",
       "arch": "aarch64",
-      "generated": "2026-12-13T23:32:35Z",
+      "generated": "2026-12-16T10:46:30Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
