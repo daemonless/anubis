@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-19T09:22:10Z",
+  "generated": "2026-12-21T09:20:20Z",
   "image": "anubis",
   "tags": {
     "latest-aarch64": {
-      "app_version": "v1.29.0",
+      "app_version": "v1.29.1",
       "arch": "aarch64",
-      "generated": "2026-12-19T09:19:41Z",
+      "generated": "2026-12-21T09:14:21Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -304,7 +304,7 @@
           {
             "name": "github.com/TecharoHQ/anubis",
             "purl": "",
-            "version": "v1.29.0"
+            "version": "v1.29.1"
           },
           {
             "name": "github.com/a-h/templ",
@@ -624,7 +624,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.27.4"
+            "version": "v1.27.5"
           }
         ],
         "java": [],
@@ -651,7 +651,7 @@
     "pkg-aarch64": {
       "app_version": "1.27.0_5",
       "arch": "aarch64",
-      "generated": "2026-12-19T09:19:45Z",
+      "generated": "2026-12-21T09:14:52Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1304,7 +1304,7 @@
     "pkg-latest-aarch64": {
       "app_version": "1.28.1_2",
       "arch": "aarch64",
-      "generated": "2026-12-19T09:19:51Z",
+      "generated": "2026-12-21T09:15:43Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
