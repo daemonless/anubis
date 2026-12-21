@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-13T22:43:28Z",
+  "generated": "2026-12-21T09:14:07Z",
   "image": "anubis",
   "tags": {
     "latest-amd64": {
-      "app_version": "v1.29.0",
+      "app_version": "v1.29.1",
       "arch": "amd64",
-      "generated": "2026-12-11T00:05:41Z",
+      "generated": "2026-12-21T09:13:28Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -304,7 +304,7 @@
           {
             "name": "github.com/TecharoHQ/anubis",
             "purl": "",
-            "version": "v1.29.0"
+            "version": "v1.29.1"
           },
           {
             "name": "github.com/a-h/templ",
@@ -624,7 +624,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.27.4"
+            "version": "v1.27.5"
           }
         ],
         "java": [],
