@@ -44,10 +44,9 @@ RUN pkg update && \
 # Download and install the official Anubis FreeBSD binary
 # Release asset uses Go arch naming (aarch64 -> arm64) and a v-less version.
 RUN --mount=type=secret,id=github_token \
-    TOKEN=$(cat /run/secrets/github_token 2>/dev/null | tr -d '[:space:]' || true) && \
-    APP_VER="${APP_VERSION:-$(HTTP_AUTH="${TOKEN:+basic:*:x-access-token:$TOKEN}" fetch -qo - "${UPSTREAM_URL}" 2>/dev/null | jq -r "${UPSTREAM_JQ}")}" && \
+    APP_VER="${APP_VERSION:-$(daemonless fetch --jq "${UPSTREAM_JQ}" "${UPSTREAM_URL}")}" && \
     if [ -z "$APP_VER" ] || [ "$APP_VER" = "null" ]; then \
-        echo "ERROR: could not resolve Anubis version from API (github_token bytes: $(printf %s "$TOKEN" | wc -c | tr -d ' '))" >&2; exit 1; \
+        echo "ERROR: could not resolve Anubis version from API" >&2; exit 1; \
     fi && \
     FN_VER=${APP_VER#v} && \
     case "${FREEBSD_ARCH}" in aarch64) ANUBIS_ARCH=arm64 ;; *) ANUBIS_ARCH=${FREEBSD_ARCH} ;; esac && \
