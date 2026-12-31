@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-26T16:37:58Z",
+  "generated": "2026-12-31T20:31:11Z",
   "image": "anubis",
   "tags": {
     "latest-aarch64": {
       "app_version": "v1.29.1",
       "arch": "aarch64",
-      "generated": "2026-12-26T16:35:31Z",
+      "generated": "2026-12-31T20:28:45Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -251,6 +251,13 @@
             "licenses": [
               "BSD2CLAUSE"
             ],
+            "name": "daemonless-tools",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
             "name": "dsu",
             "version": "0.1.1"
           },
@@ -280,7 +287,7 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg-slim",
-            "version": "0.1.4"
+            "version": "0.1.5"
           }
         ],
         "go": [
@@ -630,7 +637,7 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 39,
+        "freebsd": 40,
         "go": 67,
         "java": 0,
         "node": 0,
@@ -638,13 +645,13 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 106
+        "total": 107
       }
     },
     "pkg-aarch64": {
       "app_version": "1.27.0_5",
       "arch": "aarch64",
-      "generated": "2026-12-26T16:35:36Z",
+      "generated": "2026-12-31T20:28:49Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -890,6 +897,13 @@
             "licenses": [
               "BSD2CLAUSE"
             ],
+            "name": "daemonless-tools",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
             "name": "dsu",
             "version": "0.1.1"
           },
@@ -926,7 +940,7 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg-slim",
-            "version": "0.1.4"
+            "version": "0.1.5"
           }
         ],
         "go": [
@@ -1276,7 +1290,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 40,
+        "freebsd": 41,
         "go": 67,
         "java": 0,
         "node": 0,
@@ -1284,13 +1298,13 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 107
+        "total": 108
       }
     },
     "pkg-latest-aarch64": {
       "app_version": "1.28.1_2",
       "arch": "aarch64",
-      "generated": "2026-12-26T16:35:41Z",
+      "generated": "2026-12-31T20:28:53Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1536,6 +1550,13 @@
             "licenses": [
               "BSD2CLAUSE"
             ],
+            "name": "daemonless-tools",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
             "name": "dsu",
             "version": "0.1.1"
           },
@@ -1565,14 +1586,14 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.4"
+            "version": "2.10.0"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "pkg-slim",
-            "version": "0.1.4"
+            "version": "0.1.5"
           }
         ],
         "go": [
@@ -1922,7 +1943,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 40,
+        "freebsd": 41,
         "go": 67,
         "java": 0,
         "node": 0,
@@ -1930,7 +1951,7 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 107
+        "total": 108
       }
     }
   }
